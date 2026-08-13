@@ -1,17 +1,29 @@
 {
   "meta": {
-    "name": "git-auth",
+    "name": "meta",
     "version": "1.0.0",
     "description": "Shared git HTTPS auth (PAT via env) and local filesystem grants — extended by every agent profile",
     "author": "mads"
   },
+  "groups": {
+    "include": [
+      "node_runtime",
+      "go_runtime",
+      "python_runtime",
+      "rust_runtime",
+      "nix_runtime",
+      "git_config",
+      "unlink_protection"
+    ]
+  },
   "filesystem": {
     "allow": [
-      "~/.local/share/rtk/"
+      "$HOME/.local/share/rtk/"
     ],
     "read": [
-      "~/.config/gh",
-      "~/.cache/nix"
+      "$HOME/.config/gh",
+      "$HOME/.cache/nix",
+      "$HOME/.agents/skills"
     ]
   },
   "environment": {

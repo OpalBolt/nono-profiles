@@ -1,7 +1,7 @@
 {
   "extends": [
     "nolabs-ai/pi",
-    "git-auth"
+    "meta"
   ],
   "meta": {
     "name": "pi",
@@ -9,10 +9,4 @@
     "description": "Pi coding agent — official pack profile plus local additions",
     "author": "mads"
   },
-  "groups": {
-    "include": [
-      "go_runtime",
-      "unlink_protection"
-    ]
-  }
 }

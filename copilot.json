@@ -1,24 +1,13 @@
 {
   "extends": [
     "linux-host-compat",
-    "git-auth"
+    "meta"
   ],
   "meta": {
     "name": "copilot",
     "version": "2.0.0",
     "description": "GitHub Copilot CLI — self-contained (official pack is macOS-only) plus local additions",
     "author": "mads"
-  },
-  "groups": {
-    "include": [
-      "node_runtime",
-      "go_runtime",
-      "python_runtime",
-      "rust_runtime",
-      "nix_runtime",
-      "git_config",
-      "unlink_protection"
-    ]
   },
   "filesystem": {
     "allow": [
@@ -31,11 +20,7 @@
     "read": [
       "$XDG_CONFIG_HOME/github-copilot",
       "$HOME/.config/github-copilot",
-      "$HOME/.agents/skills"
     ]
-  },
-  "workdir": {
-    "access": "readwrite"
   },
   "open_urls": {
     "allow_origins": ["https://github.com"],
