@@ -16,8 +16,8 @@
     ]
   },
   "filesystem": {
-    "read": [
-      "~/git/personal/Personal-AI-Marketplace"
+    "allow": [
+      "~/.local/share/opencode"
     ]
   }
 }
