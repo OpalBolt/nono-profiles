@@ -1,29 +1,42 @@
 # nono-profiles
 
-nono sandbox profiles for AI coding agents (pi, Claude Code, GitHub Copilot).
+nono sandbox profiles for AI coding agents (pi, Claude Code, GitHub Copilot, opencode).
 
 ## Structure
 
+Each agent profile extends the official registry pack profile plus a shared
+`git-auth` profile:
+
 ```
-meta-base           extends linux-host-compat
-├── pi-base         extends meta-base
-│   ├── pi          extends pi-base
-│   ├── pi-go       extends pi-base + go_runtime
-│   ├── pi-node     extends pi-base + node_runtime
-│   └── pi-python   extends pi-base + python_runtime
-├── claude-base     extends meta-base
-│   ├── claude      extends claude-base
-│   ├── claude-go   extends claude-base + go_runtime
-│   ├── claude-node extends claude-base + node_runtime
-│   └── claude-python extends claude-base + python_runtime
-└── copilot-base    extends meta-base
-    ├── copilot     extends copilot-base
-    ├── copilot-go  extends copilot-base + go_runtime
-    ├── copilot-node extends copilot-base + node_runtime
-    └── copilot-python extends copilot-base + python_runtime
+copilot   extends linux-host-compat    + git-auth  (self-contained — official pack is macOS-only)
+claude    extends nolabs-ai/claude      + git-auth
+pi        extends nolabs-ai/pi         + git-auth
+opencode  extends nolabs-ai/opencode   + git-auth
 ```
 
-`meta-base` handles shared concerns — filesystem access, network, git auth. Agent `<name>-base` profiles add agent-specific paths and security settings. `-go`/`-python`/`-node` variants include the matching runtime group.
+The official packs already bundle the agent-specific filesystem scope and the
+node/rust/python runtimes. The local profiles add:
+
+- `git-auth` — git HTTPS auth via PATs (see below), plus gh/nix/rtk grants
+- `go_runtime` and `unlink_protection` groups
+- copilot: full runtime set, copilot config dirs, and `/dev/ptmx` (PTY allocation for the bash tool)
+- opencode: read access to `~/git/personal/Personal-AI-Marketplace`
+
+### Prerequisites
+
+Pull the official packs once:
+
+```
+nono pull nolabs-ai/claude
+nono pull nolabs-ai/pi
+nono pull nolabs-ai/opencode
+```
+
+Then symlink the local profiles into place:
+
+```
+./install.sh
+```
 
 ## Git authentication
 
@@ -62,22 +75,22 @@ GitHub: `!glab auth git-credential` or `!tea auth git-credential`.
 
 1. Install [envoke](https://github.com/OpalBolt/envoke) and configure your PATs.
 2. Run `envoke resolve` before launching a session.
-3. Start your agent — `nono run pi-go`.
+3. Start your agent — `nono run --profile pi -- pi`.
 
 Git push/pull uses the PAT automatically. SSH remotes are untouched outside the sandbox.
 
 Fine-grained PATs need `Contents: Read and write` and must be authorized for the target repo.
 
-## Filesystem grants
+## Filesystem grants (git-auth)
 
-- `/tmp` — read+write (compilers, shells, temp files)
 - `~/.local/share/rtk/` — read+write (app data)
 - `~/.config/gh` — read (GitHub CLI config)
 - `~/.cache/nix` — read (nix eval cache)
-- `$WORKDIR` — read+write (project directory)
 
-`~/.ssh` is blocked by the `deny_credentials` group — SSH keys never enter the sandbox.
+Everything else (workdir, /tmp, agent config dirs) comes from the official pack
+profiles. `~/.ssh` is blocked by the `deny_credentials` group — SSH keys never
+enter the sandbox.
 
 ## Adding a new host
 
-Add rows to `meta-base.json` `set_vars`, increment `GIT_CONFIG_COUNT`, and add the token to `allow_vars`. For self-hosted instances, swap the domain.
+Add rows to `git-auth.json` `set_vars`, increment `GIT_CONFIG_COUNT`, and add the token to `allow_vars`. For self-hosted instances, swap the domain.

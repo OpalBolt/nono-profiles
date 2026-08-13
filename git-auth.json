@@ -1,23 +1,12 @@
 {
-  "extends": [
-    "linux-host-compat"
-  ],
   "meta": {
-    "name": "meta-base",
+    "name": "git-auth",
     "version": "1.0.0",
-    "description": "Shared base for all agent profiles",
+    "description": "Shared git HTTPS auth (PAT via env) and local filesystem grants — extended by every agent profile",
     "author": "mads"
-  },
-  "groups": {
-    "include": [
-      "nix_runtime",
-      "git_config",
-      "unlink_protection"
-    ]
   },
   "filesystem": {
     "allow": [
-      "/tmp",
       "~/.local/share/rtk/"
     ],
     "read": [
@@ -25,38 +14,6 @@
       "~/.cache/nix"
     ]
   },
-  "network": {
-    "block": false
-  },
-  "workdir": {
-    "access": "none"
-  },
-  "undo": {
-    "exclude_patterns": [
-      "node_modules",
-      ".next",
-      "__pycache__",
-      "target",
-      "dist",
-      "build",
-      ".venv",
-      "venv",
-      ".pytest_cache",
-      ".mypy_cache",
-      ".ruff_cache",
-      ".turbo",
-      "coverage",
-      ".direnv",
-      "result"
-    ],
-    "exclude_globs": [
-      "*.tmp.[0-9]*.[0-9]*",
-      "*.pyc",
-      "*.log",
-      "result-*"
-    ]
-  }
-,
   "environment": {
     "allow_vars": ["PATH", "HOME", "TERM", "USER", "GH_TOKEN", "GL_TOKEN", "CB_TOKEN", "SSH_AUTH_SOCK", "XDG_*"],
     "set_vars": {

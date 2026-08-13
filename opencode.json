@@ -1,0 +1,23 @@
+{
+  "extends": [
+    "nolabs-ai/opencode",
+    "git-auth"
+  ],
+  "meta": {
+    "name": "opencode",
+    "version": "1.0.0",
+    "description": "opencode — official pack profile plus local additions",
+    "author": "mads"
+  },
+  "groups": {
+    "include": [
+      "go_runtime",
+      "unlink_protection"
+    ]
+  },
+  "filesystem": {
+    "read": [
+      "~/git/personal/Personal-AI-Marketplace"
+    ]
+  }
+}

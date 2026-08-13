@@ -1,14 +1,45 @@
 {
-  "extends": "copilot-base",
+  "extends": [
+    "linux-host-compat",
+    "git-auth"
+  ],
   "meta": {
     "name": "copilot",
-    "version": "1.0.0",
-    "description": "GitHub Copilot CLI coding agent",
+    "version": "2.0.0",
+    "description": "GitHub Copilot CLI — self-contained (official pack is macOS-only) plus local additions",
     "author": "mads"
   },
   "groups": {
     "include": [
-      "node_runtime"
+      "node_runtime",
+      "go_runtime",
+      "python_runtime",
+      "rust_runtime",
+      "nix_runtime",
+      "git_config",
+      "unlink_protection"
     ]
-  }
+  },
+  "filesystem": {
+    "allow": [
+      "~/.copilot",
+      "$XDG_CACHE_HOME/copilot"
+    ],
+    "allow_file": [
+      "/dev/ptmx"
+    ],
+    "read": [
+      "$XDG_CONFIG_HOME/github-copilot",
+      "$HOME/.config/github-copilot",
+      "$HOME/.agents/skills"
+    ]
+  },
+  "workdir": {
+    "access": "readwrite"
+  },
+  "open_urls": {
+    "allow_origins": ["https://github.com"],
+    "allow_localhost": true
+  },
+  "interactive": true
 }

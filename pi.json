@@ -1,9 +1,18 @@
 {
-  "extends": "pi-base",
+  "extends": [
+    "nolabs-ai/pi",
+    "git-auth"
+  ],
   "meta": {
     "name": "pi",
-    "version": "1.0.0",
-    "description": "Profile for the pi AI coding assistant",
+    "version": "2.0.0",
+    "description": "Pi coding agent — official pack profile plus local additions",
     "author": "mads"
+  },
+  "groups": {
+    "include": [
+      "go_runtime",
+      "unlink_protection"
+    ]
   }
 }
