@@ -18,7 +18,8 @@
   },
   "filesystem": {
     "allow": [
-      "$HOME/.local/share/rtk/"
+      "$HOME/.local/share/rtk/",
+        "/tmp"
     ],
     "read": [
       "$HOME/.config/gh",
