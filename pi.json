@@ -9,4 +9,9 @@
     "description": "Pi coding agent — official pack profile plus local additions",
     "author": "mads"
   },
+  "filesystem": {
+    "allow": [
+            "/opt/pi-coding-agent/"
+        ]
+    }
 }
