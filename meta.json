@@ -19,7 +19,10 @@
   "filesystem": {
     "allow": [
       "$HOME/.local/share/rtk/",
-        "/tmp"
+      "/tmp",
+      "$HOME/.config/mcp",
+      "$HOME/.agents/mcp",
+      "$HOME/.config/ponytail"
     ],
     "read": [
       "$HOME/.config/gh",
@@ -28,7 +31,7 @@
     ]
   },
   "environment": {
-    "allow_vars": ["PATH", "HOME", "TERM", "USER", "GH_TOKEN", "GL_TOKEN", "CB_TOKEN", "SSH_AUTH_SOCK", "XDG_*"],
+    "allow_vars": ["PATH", "HOME", "TERM", "USER", "GH_TOKEN", "GL_TOKEN", "CB_TOKEN", "SSH_AUTH_SOCK", "XDG_*", "COLORTERM", "TERM"],
     "set_vars": {
       "GIT_CONFIG_COUNT": "6",
       "GIT_CONFIG_KEY_0": "url.https://github.com/.insteadOf",
