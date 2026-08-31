@@ -27,7 +27,10 @@
     "read": [
       "$HOME/.config/gh",
       "$HOME/.cache/nix",
-      "$HOME/.agents/skills"
+      "$HOME/.agents/skills",
+      "$HOME/.config/mise",
+      "$HOME/.local/share/mise",
+      "$HOME/.config/agents"
     ]
   },
   "environment": {
