@@ -5,6 +5,9 @@
     "description": "Shared git HTTPS auth (PAT via env) and local filesystem grants — extended by every agent profile",
     "author": "mads"
   },
+  "workdir": {
+    "access": "readwrite"
+  },
   "groups": {
     "include": [
       "node_runtime",
