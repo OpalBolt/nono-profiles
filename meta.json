@@ -25,19 +25,25 @@
       "/tmp",
       "$HOME/.config/mcp",
       "$HOME/.agents/mcp",
-      "$HOME/.config/ponytail"
+      "$HOME/.config/ponytail",
+      "$HOME/.agent-browser",
+      "/run/user/1000/agent-browser",
+      "$HOME/.config/google-chrome-for-testing",
+      "$HOME/.context-mode"
     ],
     "read": [
-      "$HOME/.config/gh",
       "$HOME/.cache/nix",
       "$HOME/.agents/skills",
       "$HOME/.config/mise",
       "$HOME/.local/share/mise",
-      "$HOME/.config/agents"
+      "$HOME/.config/agents",
+      "$HOME/.local/share/mise",
+      "$HOME/.local/cache/mise",
+      "$HOME/.local/state/mise"
     ]
   },
   "environment": {
-    "allow_vars": ["PATH", "HOME", "TERM", "USER", "GH_TOKEN", "GL_TOKEN", "CB_TOKEN", "SSH_AUTH_SOCK", "XDG_*", "COLORTERM", "TERM"],
+    "allow_vars": ["PATH", "HOME", "TERM", "USER", "GH_TOKEN", "GL_TOKEN", "CB_TOKEN", "SSH_AUTH_SOCK", "XDG_*", "COLORTERM", "TERM", "HERDR_*"],
     "set_vars": {
       "GIT_CONFIG_COUNT": "6",
       "GIT_CONFIG_KEY_0": "url.https://github.com/.insteadOf",

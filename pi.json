@@ -9,6 +9,11 @@
     "description": "Pi coding agent — official pack profile plus local additions",
     "author": "mads"
   },
+  "environment": {
+    "set_vars": {
+      "HERDR_AGENT": "pi"
+    }
+  },
   "filesystem": {
     "allow": [
             "/opt/pi-coding-agent/"
